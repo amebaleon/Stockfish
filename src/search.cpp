@@ -1227,7 +1227,7 @@ moves_loop:  // When in check, search starts here
                 if (history < -4346 * depth)
                     continue;
 
-                history += 69 * mainHistory[us][move.raw()] / 32;
+                history += 2 * mainHistory[us][move.raw()];
 
                 // (*Scaler): Generally, lower divisors scale well
                 lmrDepth += history / lmr_divisor(depth);
@@ -1369,9 +1369,8 @@ moves_loop:  // When in check, search starts here
                           / 128;
         else
             ss->statScore =
-              (2236 * mainHistory[us][move.raw()] + 1160 * (*contHist[0])[movedPiece][move.to_sq()]
-               + 1082 * (*contHist[1])[movedPiece][move.to_sq()])
-              / 1024;
+              1118 * (2 * mainHistory[us][move.raw()] + (*contHist[0])[movedPiece][move.to_sq()]
+                      + (*contHist[1])[movedPiece][move.to_sq()]) / 1024;
 
         // Decrease/increase reduction for moves with a good/bad history
         r -= ss->statScore * 429 / 4096;
